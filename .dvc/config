@@ -1,6 +1,9 @@
 [core]
-    remote = aws-lab
+    remote = storage
 ['remote "aws-lab"']
     url = s3://dvc-store/scoring
     endpointurl = http://localhost:8333
     region = us-east-1
+['remote "storage"']
+    url = s3://dvc-store/scoring
+    endpointurl = http://localhost:8333
