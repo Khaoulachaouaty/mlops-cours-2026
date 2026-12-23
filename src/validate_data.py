@@ -67,7 +67,7 @@ def build_expectations(cfg: DatasetConfig, ref: pd.DataFrame) -> list:
         add(
             E.ExpectColumnValuesToBeBetween(
                 column=col,
-                min_value=0.0 if lo >= 0 else lo - span,
+                min_value=lo / 2 if lo > 0 else (0.0 if lo == 0 else lo - span),
                 max_value=hi + span,
                 mostly=MOSTLY,
             )
