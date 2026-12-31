@@ -3,7 +3,7 @@
 # l'image ne fait qu'exécuter le graphe ONNX). Versions alignées sur uv.lock.
 fastapi==0.142.2
 pydantic==2.13.5
-uvicorn[standard]==0.54.0
+uvicorn==0.54.0
 onnxruntime==1.30.0
 numpy==2.5.3
 pandas==2.3.3
