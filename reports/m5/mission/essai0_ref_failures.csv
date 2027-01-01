@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,HTTPError('504 Server Error: Gateway Timeout for url: /predict'),6,2026-12-31T21:35:23Z,2026-12-31T21:35:25Z
+POST,/predict,HTTPError('503 Server Error: Service Unavailable for url: /predict'),1145,2026-12-31T21:19:26Z,2026-12-31T21:19:35Z
+POST,/predict,HTTPError('502 Server Error: Bad Gateway for url: /predict'),61,2026-12-31T21:19:29Z,2026-12-31T21:20:22Z
