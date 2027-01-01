@@ -1,0 +1,102 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  annotations:
+    autoscaling.knative.dev/scale-down-delay: 30s
+    autoscaling.knative.dev/window: 60s
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"serving.kserve.io/v1beta1","kind":"InferenceService","metadata":{"annotations":{"autoscaling.knative.dev/scale-down-delay":"30s","autoscaling.knative.dev/window":"60s","serving.kserve.io/deploymentMode":"Knative","serving.kserve.io/enable-tag-routing":"true"},"name":"scoring-model","namespace":"scoring"},"spec":{"predictor":{"canaryTrafficPercent":10,"containers":[{"image":"localhost:5001/scoring-api:2.0.0","imagePullPolicy":"IfNotPresent","name":"kserve-container","ports":[{"containerPort":8000,"protocol":"TCP"}],"readinessProbe":{"httpGet":{"path":"/health","port":8000}},"resources":{"limits":{"cpu":"1","memory":"512Mi"},"requests":{"cpu":"200m","memory":"256Mi"}}}],"maxReplicas":5,"minReplicas":1,"scaleMetric":"rps","scaleTarget":200}}}
+    serving.kserve.io/deploymentMode: Knative
+    serving.kserve.io/enable-tag-routing: "true"
+  creationTimestamp: "2026-12-31T20:34:10Z"
+  finalizers:
+  - inferenceservice.finalizers
+  generation: 5
+  name: scoring-model
+  namespace: scoring
+  resourceVersion: "129177"
+  uid: b848888f-c9d0-4e49-93bd-3140935d2b31
+spec:
+  predictor:
+    canaryTrafficPercent: 100
+    containers:
+    - image: localhost:5001/scoring-api:2.0.0
+      imagePullPolicy: IfNotPresent
+      name: kserve-container
+      ports:
+      - containerPort: 8000
+        protocol: TCP
+      readinessProbe:
+        httpGet:
+          path: /health
+          port: 8000
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 200m
+          memory: 256Mi
+    maxReplicas: 5
+    minReplicas: 1
+    scaleMetric: rps
+    scaleTarget: 20
+status:
+  address:
+    url: http://scoring-model-predictor.scoring.svc.cluster.local
+  components:
+    predictor:
+      address:
+        url: http://scoring-model-predictor.scoring.svc.cluster.local
+      latestCreatedRevision: scoring-model-predictor-00004
+      latestReadyRevision: scoring-model-predictor-00004
+      latestRolledoutRevision: scoring-model-predictor-00004
+      previousRolledoutRevision: scoring-model-predictor-00003
+      traffic:
+      - latestRevision: true
+        percent: 100
+        revisionName: scoring-model-predictor-00004
+        tag: latest
+        url: http://latest-scoring-model-predictor.scoring.example.com
+      url: http://scoring-model-predictor.scoring.example.com
+  conditions:
+  - lastTransitionTime: "2026-12-31T20:36:43Z"
+    status: "True"
+    type: IngressReady
+  - lastTransitionTime: "2027-01-01T05:49:39Z"
+    severity: Info
+    status: "True"
+    type: LatestDeploymentReady
+  - lastTransitionTime: "2027-01-01T05:49:39Z"
+    severity: Info
+    status: "True"
+    type: PredictorConfigurationReady
+  - lastTransitionTime: "2027-01-01T05:49:40Z"
+    status: "True"
+    type: PredictorReady
+  - lastTransitionTime: "2027-01-01T05:49:40Z"
+    severity: Info
+    status: "True"
+    type: PredictorRouteReady
+  - lastTransitionTime: "2027-01-01T05:49:40Z"
+    status: "True"
+    type: Ready
+  - lastTransitionTime: "2027-01-01T05:49:40Z"
+    severity: Info
+    status: "True"
+    type: RoutesReady
+  - lastTransitionTime: "2026-12-31T20:34:13Z"
+    severity: Info
+    status: "False"
+    type: Stopped
+  deploymentMode: Knative
+  modelStatus:
+    copies:
+      failedCopies: 0
+      totalCopies: 1
+    states:
+      activeModelState: Loaded
+      targetModelState: Loaded
+    transitionStatus: UpToDate
+  observedGeneration: 5
+  url: http://scoring-model-predictor.scoring.example.com
