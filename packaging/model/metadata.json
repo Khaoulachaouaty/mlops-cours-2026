@@ -6,7 +6,7 @@
   "run_id": "deb330690f27487d8a0a9d5466030724",
   "target": "credit_risk",
   "positive_class": "bad",
-  "threshold": 0.3182,
+  "threshold": 0.9,
   "threshold_source": "param decision_threshold du run",
   "features": {
     "numeric": [
