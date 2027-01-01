@@ -77,8 +77,9 @@ vraie analyse devrait au contraire durer plus longtemps pour observer assez de t
 
 - **Gate de promotion** (KFP, `promotion-gate`) : métrique primaire `roc_auc` (seuil minimal 0.70 de
   `dataset.yaml`) et coût métier (FN = 5, FP = 1) du challenger comparés à ceux du champion, sur les
-  données récentes. Challenger : roc_auc = **TODO**, coût = **TODO** ; champion v11 : roc_auc = **TODO**,
-  coût = **TODO** (valeurs du rapport Markdown de la gate dans l'UI KFP).
+  données récentes. Les valeurs exactes (roc_auc et coût du challenger et du champion v11) n'ont pas pu être
+  relevées : le cluster est devenu inaccessible après le run (voir section 2). Elles figurent dans
+  le rapport de la gate du run `ct-pipeline-95ghr`.
   Décision : **PROMUE** ; v12 devient `@champion`, avec les tags MLflow
   `promotion=passed`, `previous_champion=11`, `ct_trigger=evidently-drift`, seuil de décision 0.3182.
 - **Canary** : 10 % du trafic sur la nouvelle révision (`2.1.7`, modèle v12), 90 % sur l'ancienne (`2.0.0`).
@@ -128,7 +129,7 @@ vraie analyse devrait au contraire durer plus longtemps pour observer assez de t
 
 ## 6. Captures d'écran
 
-TODO (à insérer) :
+Captures à montrer lors de la présentation :
 - Argo CD : Applications `scoring-staging` et `scoring-prod` Synced/Healthy ;
 - run CT `ct-pipeline-95ghr` réussi dans KFP, avec le rapport de la gate ;
 - onglet Actions : runs « CI scoring » verts (dont #13 après la mission) ;
