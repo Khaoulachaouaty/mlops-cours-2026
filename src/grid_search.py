@@ -8,19 +8,16 @@ from itertools import product
 CONFIGS = [
     # Référence naïve
     ("dummy", []),
-
     # Régression logistique : 4 x 2 = 8 runs
     *[
         ("logistic_regression", ["--C", str(c), "--class_weight", w])
         for c, w in product([0.01, 0.1, 1.0, 10.0], ["none", "balanced"])
     ],
-
     # Random Forest : 3 x 3 = 9 runs
     *[
         ("random_forest", ["--n_estimators", str(n), "--max_depth", str(d)])
         for n, d in product([100, 200, 400], [4, 8, "none"])
     ],
-
     # Gradient Boosting : 2 x 2 = 4 runs
     *[
         ("gradient_boosting", ["--n_estimators", str(n), "--max_depth", str(d)])

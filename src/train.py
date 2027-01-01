@@ -43,9 +43,7 @@ MODELS = {
 }
 
 SKOPS_TRUSTED_TYPES = ["numpy.dtype", "sklearn.tree._tree.Tree"]
-PIP_REQUIREMENTS = [
-    f"{p}=={version(p)}" for p in ("scikit-learn", "skops", "pandas", "numpy")
-]
+PIP_REQUIREMENTS = [f"{p}=={version(p)}" for p in ("scikit-learn", "skops", "pandas", "numpy")]
 
 
 def none_or(cast):

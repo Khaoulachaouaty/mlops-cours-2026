@@ -1,4 +1,3 @@
-
 """Évalue le modèle local et écrit les métriques dans reports/metrics.json."""
 
 import json
@@ -27,10 +26,7 @@ def main():
 
     metrics = compute_metrics(cfg, y_test, proba, threshold)
 
-    tn, fp, fn, tp = confusion_matrix(
-        y_test,
-        (proba >= threshold).astype(int)
-    ).ravel()
+    tn, fp, fn, tp = confusion_matrix(y_test, (proba >= threshold).astype(int)).ravel()
 
     report = {
         **{k: round(float(v), 4) for k, v in metrics.items()},
@@ -46,15 +42,9 @@ def main():
 
     METRICS_JSON.parent.mkdir(parents=True, exist_ok=True)
 
-    METRICS_JSON.write_text(
-        json.dumps(report, indent=2) + "\n",
-        encoding="utf-8"
-    )
+    METRICS_JSON.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    print(
-        f"{cfg.primary_metric} = "
-        f"{report[cfg.primary_metric]} -> {METRICS_JSON}"
-    )
+    print(f"{cfg.primary_metric} = {report[cfg.primary_metric]} -> {METRICS_JSON}")
 
 
 if __name__ == "__main__":
